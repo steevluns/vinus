@@ -19,7 +19,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":shared:app"))
+    api(project(":shared:app"))
     implementation(libs.compose.runtime)
     implementation(libs.compose.foundation)
     implementation(libs.androidx.activity.compose)
