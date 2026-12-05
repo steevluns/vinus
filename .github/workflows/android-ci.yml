@@ -146,7 +146,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
 
       - name: Set up Gradle and restore build caches
         if: steps.detect.outputs.type != 'unknown'
@@ -226,7 +226,7 @@ jobs:
             exit 1
           fi
           chmod +x "$GRADLEW"
-          "$GRADLEW" --build-cache --parallel --daemon --stacktrace assembleDebug
+          "$GRADLEW" --build-cache --parallel --daemon --stacktrace assembleLightningPlusDebug
 
       - name: Skip repository without an Android project
         if: steps.detect.outputs.type == 'unknown'
