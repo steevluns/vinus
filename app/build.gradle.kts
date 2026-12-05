@@ -213,7 +213,10 @@ licensee {
 
     allow(SpdxId.Apache_20)
     allow(SpdxId.BSD_3_Clause)
+    allow(SpdxId.MIT)
     allowUrl("https://jsoup.org/license")
+    allowUrl("https://raw.githubusercontent.com/z4kn4fein/kotlin-semver/main/LICENSE")
+    allowUrl("https://github.com/carlanton/m3u8-parser/blob/master/LICENSE")
 }
 
 kotlin {
