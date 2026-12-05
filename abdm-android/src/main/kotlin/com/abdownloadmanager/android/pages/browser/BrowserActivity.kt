@@ -69,7 +69,7 @@ class BrowserActivity : ABDMActivity() {
         object Launcher : KoinComponent {
             private val context: Context by inject()
             private val browserLauncherActivityAliasName by lazy {
-                "com.abdownloadmanager.browser.BrowserIconInLauncher"
+                "acr.browser.lightning.DefaultBrowserActivityOrange"
             }
 
             fun setEnabled(
