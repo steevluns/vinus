@@ -1,12 +1,8 @@
 package com.abdownloadmanager.android
 
 import android.app.Application
-import com.abdownloadmanager.android.di.Di
 
 /** Android application entry point. Initializes the app-wide Koin graph. */
-class ABDMApp : Application() {
-    override fun onCreate() {
-        super.onCreate()
-        Di.boot(this)
-    }
+open class ABDMApp : Application() {
+    // The browser's Application subclass performs the shared initialization.
 }
