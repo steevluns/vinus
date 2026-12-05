@@ -6,6 +6,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
     id(Plugins.Kotlin.serialization)
     id(Plugins.ksp)
+    id("com.mikepenz.aboutlibraries.plugin") version "15.2.0"
     id(MyPlugins.androidBase)
     id(MyPlugins.composeAndroid)
 }
