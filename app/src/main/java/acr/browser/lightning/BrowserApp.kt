@@ -26,7 +26,6 @@ import acr.browser.lightning.di.injector
 import acr.browser.lightning.migration.Cleanup
 import acr.browser.lightning.utils.FileUtils
 import acr.browser.lightning.utils.LeakCanaryUtils
-import android.app.Application
 import android.os.Build
 import android.os.StrictMode
 import android.webkit.WebView
@@ -39,7 +38,7 @@ import kotlin.system.exitProcess
 /**
  * The browser application.
  */
-class BrowserApp : Application(), KoinComponent {
+class BrowserApp : com.abdownloadmanager.android.ABDMApp(), KoinComponent {
 
     private val abdmAppManager: ABDMAppManager by inject()
     private val abdmAppRepository: BaseAppRepository by inject()
