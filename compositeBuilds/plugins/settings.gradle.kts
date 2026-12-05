@@ -8,3 +8,6 @@ dependencyResolutionManagement{
 include("git-version-plugin")
 include("installer-plugin")
 include("common-android")
+
+// The plugin builds depend on the shared platform module from this composite build.
+includeBuild("../shared")
