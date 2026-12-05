@@ -1,6 +1,3 @@
-// Keep the shared semantic version explicit; Gradle otherwise defaults to "unspecified".
-version = "3.0.0"
-
 plugins {
     // Plugin implementations are supplied by buildSrc; do not request versions again here.
     id("com.android.application") apply false
@@ -11,3 +8,6 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization") apply false
     id("com.google.devtools.ksp") apply false
 }
+
+// Keep the shared semantic version explicit; Gradle otherwise defaults to "unspecified".
+version = "3.0.0"
