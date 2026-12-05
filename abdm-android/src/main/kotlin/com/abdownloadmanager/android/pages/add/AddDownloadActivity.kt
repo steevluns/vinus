@@ -15,6 +15,7 @@ import com.abdownloadmanager.shared.pages.adddownload.ImportOptions
 import com.abdownloadmanager.shared.util.extractors.linkextractor.DefaultDownloadCredentialsExtractor
 import ir.amirab.downloader.downloaditem.IDownloadCredentials
 import ir.amirab.downloader.downloaditem.http.HttpDownloadCredentials
+import ir.amirab.downloader.downloaditem.http.IHttpDownloadCredentials
 import kotlinx.serialization.json.Json
 import org.koin.core.component.inject
 
@@ -84,7 +85,9 @@ class AddDownloadActivity : ABDMActivity() {
         val referer = intent.getStringExtra("abdm.referer")
         val mimeType = intent.getStringExtra("abdm.mimeType")
         if (extracted.size == 1 && (userAgent != null || referer != null || mimeType != null)) {
-            val item = HttpDownloadCredentials.from(extracted.first())
+            val item = (extracted.first() as? IHttpDownloadCredentials)
+                ?.let(HttpDownloadCredentials::from)
+                ?: HttpDownloadCredentials(link = extracted.first().link, downloadPage = extracted.first().downloadPage)
             return listOf(item.copy(
                 headers = buildMap<String, String> {
                     userAgent?.let { put("User-Agent", it) }
