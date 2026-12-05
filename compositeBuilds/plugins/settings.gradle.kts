@@ -10,4 +10,6 @@ include("installer-plugin")
 include("common-android")
 
 // The plugin builds depend on the shared platform module from this composite build.
-includeBuild("../shared")
+includeBuild("../shared") {
+    name = "abdm-shared-build"
+}
